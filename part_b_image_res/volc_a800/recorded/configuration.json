@@ -1,0 +1,34 @@
+{
+  "gpus": {
+    "name": "NVIDIA A800-SXM4-80GB",
+    "memory": 85174583296,
+    "torch": "2.10.0+cu128",
+    "cuda": "12.8"
+  },
+  "manifests": {
+    "low": "f3ff38c26a817150133c2df613bb2a0853d6cd36caaa04a20bc70355f15da59d",
+    "medium": "65d6ad11ba6607d1d645ac2befbd06642fc01cb0daa25b040d0166bfdfc0f19e",
+    "high": "f4032488e8af4367437b91e7f3cdf87415b21c6aea2e1bb9a4be8e96f5a114e7"
+  },
+  "commits": {
+    "bigmac": "87d14c5f9ea67431addef920d083ac4485fd36e8",
+    "distrain": "7f7aee2aac02a9caf6c02724373cd8fbfd083d84",
+    "optimus": "69f84ffdb7fa33775b18743bae1f3aaa9fcd8c23"
+  },
+  "model_assets": {
+    "config.json": "422adefa19e62dd175961cec85bc0400344fe5bf9b22bd1182e05aaae78556e0",
+    "preprocessor_config.json": "b5eaad0c2815f07631535dcc58f3c462b0d73693638ad21d19f3c50820eae1cc",
+    "tokenizer_config.json": "ff5c4fd898fe8c39591eb70e5d39d2782802d4204d6ae9ba1223252f354842a0",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "adapter": {
+    "run.py": "fd7b510b4bb3a137f5be6dd63318a013b50267c50fb55504d8f006ca42b6da5f",
+    "partb_clock.py": "92b28f54678f8dfa39a801a0129d5f02e2ce86b122801d11ff7c2d552b1b2df3"
+  },
+  "runtime": {
+    "pmp_model": "be99e4e7ab7bf8db406a6c3145994cee8c17ad0dc666369e4930d5f6645e057c",
+    "mcore_schedule": "7350b80c3c54d9a78a054e688ed69fe62139763b1adfd1557e5bbef7c67c7cad",
+    "executor_patch": "8c2452fa2ec805185f041f0d3efe9629a4f83292b698451be7073d192d858234"
+  }
+}
