@@ -23,7 +23,7 @@ set -euo pipefail
 PROJ=$WS/proj/csci5540
 SUITE_B=${SUITE_B:-$WS/runs/partb_suite_v1}
 SUITE_C=${SUITE_C:-$WS/runs/partc_suite_v1}
-OUT_DIR=${OUT_DIR:-$PROJ/runs/bigmac_fused_bc${SMOKE:+_smoke}_v1}
+OUT_DIR=${OUT_DIR:-$WS/runs/bigmac_fused_bc${SMOKE:+_smoke}_v1}
 B_MB=${B_MB:-4}
 PC_MB=${PC_MB:-4}
 MODE=${MODE:-0}
