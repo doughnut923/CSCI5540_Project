@@ -1,0 +1,50 @@
+--- a/examples/qwen2_vl/pretrain_qwen.py
++++ b/examples/qwen2_vl/pretrain_qwen.py
+@@ -52,7 +52,9 @@
+ )
+ from megatron.core import mpu, tensor_parallel
+ from megatron.core.parallel_state import get_tensor_model_parallel_rank
+-from megatron_patch.data.multimodal_dataset_helper import TaskEncoder, print_error_handler
++def _load_training_data_helpers():
++    from megatron_patch.data.multimodal_dataset_helper import TaskEncoder, print_error_handler
++    return TaskEncoder, print_error_handler
+ 
+ try:
+     from megatron.energon import (
+@@ -87,7 +89,8 @@
+ 
+     vision_config = get_vision_model_config(args, deepcopy(config))
+     vision_config.pipeline_model_parallel_size = 1
+-    vision_config.first_pipeline_num_layers = None
++    vision_config.num_layers_in_first_pipeline_stage = None
++    vision_config.num_layers_in_last_pipeline_stage = None
+     vision_projector_config = get_vision_projection_config(deepcopy(config), vision_config.hidden_size, args.spatial_merge_size)
+     
+     print_rank_0("building Qwen2-VL model in TE...")
+@@ -466,12 +469,12 @@
+     train_dataset = get_train_dataset(
+         args.train_data_path[0],
+         batch_size=args.micro_batch_size,
+-        task_encoder=TaskEncoder(),
++        task_encoder=_load_training_data_helpers()[0](),
+         worker_config=worker_config,
+         virtual_epoch_length=1000,
+         max_samples_per_sequence=100,
+         shuffle_buffer_size=100,
+-        handler=print_error_handler,
++        handler=_load_training_data_helpers()[1],
+         image_decode="pil",
+     )
+ 
+@@ -480,9 +483,9 @@
+         batch_size=args.micro_batch_size,
+         # This is the total number over all workers
+         # limit=args.eval_iters * get_num_microbatches(),
+-        task_encoder=TaskEncoder(),
++        task_encoder=_load_training_data_helpers()[0](),
+         worker_config=worker_config,
+-        handler=print_error_handler,
++        handler=_load_training_data_helpers()[1],
+         image_decode="pil",
+     )
+     val_datasets_without_source_datasets = [

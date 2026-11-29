@@ -1,0 +1,30 @@
+{
+  "scope": "Original Part C image-count mixes",
+  "batching": "bucket",
+  "cases": [
+    {
+      "name": "image_count_low",
+      "axis": "count",
+      "level": "low",
+      "manifest": "image_count_low/manifest.json",
+      "samples": 12,
+      "sha256": "2c0560253ce45ffb1776c90ed312260674746d8505392cf7a4e5cdb39b1066c4"
+    },
+    {
+      "name": "image_count_medium",
+      "axis": "count",
+      "level": "medium",
+      "manifest": "image_count_medium/manifest.json",
+      "samples": 12,
+      "sha256": "bf61cc9c17a73fbdf52ae0d5aa2e4893f2511c7f7c8b98e9033703243d62ce67"
+    },
+    {
+      "name": "image_count_high",
+      "axis": "count",
+      "level": "high",
+      "manifest": "image_count_high/manifest.json",
+      "samples": 12,
+      "sha256": "bd58357cb313dc3da892849d802a0f5e004fd8b94ea57e13bd498ab23600e1d1"
+    }
+  ]
+}
