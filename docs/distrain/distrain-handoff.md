@@ -102,6 +102,10 @@ Plot one step with `track_b_cluster/scripts/plot_pipeline_gantt.py --input <json
   the other unit then waits 15 minutes for `ready_enc`. The harness now refuses this at startup.
   `ENC=4` needs M=4; `ENC=2` works with M=2.
 - **`PP=2` with 32 layers uses ~20.7 GiB per GPU.** Very little headroom; `PP=4` is safe.
+- **PMP copies the uneven decoder split into the ViT config.** At PP=8 on 28 LLM layers the
+  32-layer vision tower then fails `(32 - first - last) % (PP - 2)` in `get_num_layers_to_build`.
+  The fused harness clears the two fields at runtime, so the LLM keeps `2|4|4|4|4|4|4|2` and the
+  ViT stays whole on stage 0.
 - **Exclude `gpu54` and `projgpu33`.** The first silently kills jobs, the second is shared and OOMs
   the optimizer. Both are already in the sbatch `--exclude`.
 - **No P2P between these 3090s.** Any exchange goes through host memory at ~5.3 GB/s.
@@ -124,8 +128,9 @@ Plot one step with `track_b_cluster/scripts/plot_pipeline_gantt.py --input <json
 
 ## Still open
 
-1. Fused baseline has no optimizer step — ~10 lines of `MainGradAdamW` in `pp2_equivalence.py`
-   before the two arms can be quoted side by side.
+1. Fused baseline optimizer step — done in `pp2_equivalence.py` (`TRAIN_STEP=1`, `MainGradAdamW`,
+   `FULL_COVERAGE`); the 8-GPU row is pending. BigMac's `pp_executor` path still deadlocks on this
+   model, so the fused row uses MCore's native schedule.
 2. Bucketed-bf16 encoder exchange (would cut ~0.45 s to ~0.1 s, makes `ENC>1` viable).
 3. Checkpoint loading for both units — the only way to compare loss across layouts.
 4. BigMac (`MODE=1`) and Optimus arms are not ours and are not measured here.

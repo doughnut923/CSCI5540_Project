@@ -125,6 +125,20 @@ def main():
     from megatron.training import get_args
     from qwen2_vl.pretrain_qwen import get_ltor_masks_and_position_ids, model_provider
 
+    # PMP copies the uneven decoder split into the ViT config, but the vision tower is not
+    # pipelined. MCore then asserts on (32 - first - last) % (pp - 2) for the 32-layer ViT.
+    # The LLM keeps the split; the ViT must see None.
+    import qwen2_vl.pretrain_qwen as _pq
+    _orig_vision_config = _pq.get_vision_model_config
+
+    def _vision_config(args, config):
+        vc = _orig_vision_config(args, config)
+        vc.num_layers_in_first_pipeline_stage = None
+        vc.num_layers_in_last_pipeline_stage = None
+        return vc
+
+    _pq.get_vision_model_config = _vision_config
+
     args = get_args()
     pp_rank = parallel_state.get_pipeline_model_parallel_rank()
     pp_size = parallel_state.get_pipeline_model_parallel_world_size()

@@ -21,8 +21,8 @@ set -euo pipefail
 : "${WS:=/research/d7/fyp26/lkchau3/workspaces/cyfok3}"
 : "${BIND_ROOT:=/research}"
 PROJ=$WS/proj/csci5540
-SUITE_B=${SUITE_B:-$PROJ/runs/partb_suite_v1}
-SUITE_C=${SUITE_C:-$PROJ/runs/partc_suite_v1}
+SUITE_B=${SUITE_B:-$WS/runs/partb_suite_v1}
+SUITE_C=${SUITE_C:-$WS/runs/partc_suite_v1}
 OUT_DIR=${OUT_DIR:-$PROJ/runs/bigmac_fused_bc${SMOKE:+_smoke}_v1}
 B_MB=${B_MB:-4}
 PC_MB=${PC_MB:-4}
