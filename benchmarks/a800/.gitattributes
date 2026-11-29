@@ -1,0 +1,2 @@
+# Preserve unified diffs exactly, including blank context lines.
+runtime/*.patch whitespace=-blank-at-eol,-blank-at-eof

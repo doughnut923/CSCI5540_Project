@@ -1,0 +1,52 @@
+--- a/megatron_patch/model/qwen2_vl/attention.py
++++ b/megatron_patch/model/qwen2_vl/attention.py
+@@ -21,7 +21,7 @@
+ )
+ from megatron.core.transformer.module import MegatronModule
+ from megatron.core.transformer.spec_utils import ModuleSpec, build_module
+-from megatron.core.utils import divide
++from megatron.core.utils import deprecate_inference_params, divide
+ 
+ from megatron.core.transformer.enums import AttnMaskType
+ from .transformer_config import TransformerConfig
+@@ -344,10 +344,14 @@
+         attention_bias=None,
+         packed_seq_params=None,
+         sequence_len_offset=None,
++        *,
++        inference_context=None,
+     ):
+         """
+         Perform a forward pass through the attention module.
+         """
++
++        inference_params = deprecate_inference_params(inference_context, inference_params)
+ 
+         # hidden_states: [sq, b, h]
+         if self.config.flash_decode:
+--- a/megatron_patch/model/qwen2_vl/attention_vision.py
++++ b/megatron_patch/model/qwen2_vl/attention_vision.py
+@@ -21,7 +21,7 @@
+ )
+ from megatron.core.transformer.module import MegatronModule
+ from megatron.core.transformer.spec_utils import ModuleSpec, build_module
+-from megatron.core.utils import divide
++from megatron.core.utils import deprecate_inference_params, divide
+ 
+ from megatron.core.transformer.enums import AttnMaskType
+ from .transformer_config import TransformerConfig
+@@ -343,10 +343,14 @@
+         attention_bias=None,
+         packed_seq_params=None,
+         sequence_len_offset=None,
++        *,
++        inference_context=None,
+     ):
+         """
+         Perform a forward pass through the attention module.
+         """
++
++        inference_params = deprecate_inference_params(inference_context, inference_params)
+ 
+         # hidden_states: [sq, b, h]
+         if self.config.flash_decode:

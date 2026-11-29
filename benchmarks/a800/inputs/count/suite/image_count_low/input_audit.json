@@ -1,0 +1,219 @@
+{
+  "case": "image_count_low",
+  "passed": true,
+  "samples": [
+    {
+      "image_count": 1,
+      "visual_tokens_per_image": [
+        576
+      ],
+      "visual_tokens_total": 576,
+      "image_grid_thw": [
+        [
+          1,
+          48,
+          48
+        ]
+      ],
+      "sequence_length": 607,
+      "supervised_tokens": 6,
+      "sample_id": "image_count_low_000"
+    },
+    {
+      "image_count": 1,
+      "visual_tokens_per_image": [
+        576
+      ],
+      "visual_tokens_total": 576,
+      "image_grid_thw": [
+        [
+          1,
+          48,
+          48
+        ]
+      ],
+      "sequence_length": 607,
+      "supervised_tokens": 6,
+      "sample_id": "image_count_low_001"
+    },
+    {
+      "image_count": 1,
+      "visual_tokens_per_image": [
+        576
+      ],
+      "visual_tokens_total": 576,
+      "image_grid_thw": [
+        [
+          1,
+          48,
+          48
+        ]
+      ],
+      "sequence_length": 607,
+      "supervised_tokens": 6,
+      "sample_id": "image_count_low_002"
+    },
+    {
+      "image_count": 1,
+      "visual_tokens_per_image": [
+        576
+      ],
+      "visual_tokens_total": 576,
+      "image_grid_thw": [
+        [
+          1,
+          48,
+          48
+        ]
+      ],
+      "sequence_length": 607,
+      "supervised_tokens": 6,
+      "sample_id": "image_count_low_003"
+    },
+    {
+      "image_count": 1,
+      "visual_tokens_per_image": [
+        576
+      ],
+      "visual_tokens_total": 576,
+      "image_grid_thw": [
+        [
+          1,
+          48,
+          48
+        ]
+      ],
+      "sequence_length": 607,
+      "supervised_tokens": 6,
+      "sample_id": "image_count_low_004"
+    },
+    {
+      "image_count": 1,
+      "visual_tokens_per_image": [
+        576
+      ],
+      "visual_tokens_total": 576,
+      "image_grid_thw": [
+        [
+          1,
+          48,
+          48
+        ]
+      ],
+      "sequence_length": 607,
+      "supervised_tokens": 6,
+      "sample_id": "image_count_low_005"
+    },
+    {
+      "image_count": 1,
+      "visual_tokens_per_image": [
+        576
+      ],
+      "visual_tokens_total": 576,
+      "image_grid_thw": [
+        [
+          1,
+          48,
+          48
+        ]
+      ],
+      "sequence_length": 607,
+      "supervised_tokens": 6,
+      "sample_id": "image_count_low_006"
+    },
+    {
+      "image_count": 1,
+      "visual_tokens_per_image": [
+        576
+      ],
+      "visual_tokens_total": 576,
+      "image_grid_thw": [
+        [
+          1,
+          48,
+          48
+        ]
+      ],
+      "sequence_length": 607,
+      "supervised_tokens": 6,
+      "sample_id": "image_count_low_007"
+    },
+    {
+      "image_count": 1,
+      "visual_tokens_per_image": [
+        576
+      ],
+      "visual_tokens_total": 576,
+      "image_grid_thw": [
+        [
+          1,
+          48,
+          48
+        ]
+      ],
+      "sequence_length": 607,
+      "supervised_tokens": 6,
+      "sample_id": "image_count_low_008"
+    },
+    {
+      "image_count": 1,
+      "visual_tokens_per_image": [
+        576
+      ],
+      "visual_tokens_total": 576,
+      "image_grid_thw": [
+        [
+          1,
+          48,
+          48
+        ]
+      ],
+      "sequence_length": 607,
+      "supervised_tokens": 6,
+      "sample_id": "image_count_low_009"
+    },
+    {
+      "image_count": 1,
+      "visual_tokens_per_image": [
+        576
+      ],
+      "visual_tokens_total": 576,
+      "image_grid_thw": [
+        [
+          1,
+          48,
+          48
+        ]
+      ],
+      "sequence_length": 607,
+      "supervised_tokens": 6,
+      "sample_id": "image_count_low_010"
+    },
+    {
+      "image_count": 1,
+      "visual_tokens_per_image": [
+        576
+      ],
+      "visual_tokens_total": 576,
+      "image_grid_thw": [
+        [
+          1,
+          48,
+          48
+        ]
+      ],
+      "sequence_length": 607,
+      "supervised_tokens": 6,
+      "sample_id": "image_count_low_011"
+    }
+  ],
+  "visual_tokens_mean": 576,
+  "visual_tokens_population_variance": 0,
+  "sequence_lengths": [
+    607
+  ],
+  "image_counts": [
+    1
+  ],
+  "encoder_runtime_measured": false
+}
