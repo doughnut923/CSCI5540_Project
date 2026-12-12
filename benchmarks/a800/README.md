@@ -2,6 +2,8 @@
 
 We evaluated three training pipelines on 8 A800 GPUs. Part B varies image resolution while keeping two images per sample. Part C varies the number of images while keeping exactly 576 visual tokens per sample. Each implementation processed the same samples in the same order within a workload. Across three model seeds (1234, 1235 and 1236), the benchmark covers 54 runs and 4,977 timed optimizer updates.
 
+[Step-by-step reproduction guide](../../README.md) · [Measured updates](results/timed_steps.csv.gz) · [Summary tables](results/)
+
 ## Results
 
 Times are milliseconds per optimizer update, reported as the mean ± sample standard deviation of three run means. **High vs. Low compares each method with its own Low workload on the same axis.** We calculate the percentage change within each seed, then average the three percentages. Positive values mean that High took longer.

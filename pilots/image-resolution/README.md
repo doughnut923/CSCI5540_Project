@@ -1,4 +1,6 @@
-# Image Dataset Preparation
+# Image resolution pilot
+
+These scripts prepare the image-resolution pilot datasets. For the eight-GPU experiments, see the [final benchmark](../../benchmarks/a800/README.md). Run the PowerShell examples below from `pilots/image-resolution`.
 
 ## Install
 
@@ -60,20 +62,13 @@ High:   repeating [128, 128, 384]
 Any remainder is filled with 256 and the assignments are shuffled. Use
 `--seed` to reproduce the shuffle.
 
-## Valiadation
+## Validate the generated datasets
+
 ```powershell
-python .\part_b_image_res\resolution_validation.py `
-  --dataset-dir .\part_b_image_res\variance_datasets `
-  --repository-root . `
-  --batch-json .\variance_datasets\low_batches.json `
-              .\variance_datasets\medium_batches.json `
-              .\variance_datasets\high_batches.json
+python .\resolution_validation.py --dataset-dir .\variance_datasets --repository-root .
 ```
 
-The validator recomputes every sample's visual tokens through the processor,
-checks each batch total and budget, and requires non-final batches to be at least 65% full by default, allowing for
-the discrete 25/81/196-token sample sizes. Adjust this with
-`--batch-tolerance`.
+To also validate custom batch schedules, pass their paths with `--batch-json`. The validator checks each batch's token budget and requires non-final batches to be at least 65% full by default. Use `--batch-tolerance` to adjust the permitted shortfall.
 
 For each dataset it also simulates the actual token size of every sample and
 prints per-resolution statistics alongside an overall mean and variance. All

@@ -1,8 +1,8 @@
 # Image count heterogeneity: processor feasibility pilot
 
-This folder contains Group 8's image-count input-pipeline check. It is separate from the repository's image-resolution data-preparation script. It does not implement a BigMac integration or run training.
+This midterm pilot checked how the Qwen2-VL input processor handles different numbers of images. The [final training benchmark](../../benchmarks/a800/README.md) adds measurements from BigMac, DistTrain and the Optimus-inspired pipeline.
 
-**Planned group model:** `Qwen/Qwen2-VL-2B-Instruct`. The checks use tokenizer/config revision `895c3a49bc3fa70a340399125c650a463535e71c`. Full-model training-system integration has not been run by this pilot. The proposal originally listed a provisional LLaVA-style model; the group now plans to use Qwen2-VL.
+The pilot uses the tokenizer and processor configuration for `Qwen/Qwen2-VL-2B-Instruct` at revision `895c3a49bc3fa70a340399125c650a463535e71c`. Run the commands below from `pilots/image-count`.
 
 ## Latest real-photo check
 

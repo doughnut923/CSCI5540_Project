@@ -4,7 +4,7 @@ The resolution and image-count benchmarks run the group's three implementations 
 
 ## Prepare the inputs and software
 
-Follow the [input preparation instructions](../inputs/README.md) and [runtime build instructions](../runtime/README.md). Set `BENCH` to the absolute path of the `benchmarks/a800` directory and `WORK` to your working directory. The commands below assume the prepared resolution suite is in `$WORK/resolution-suite`. Use Python 3.10 or later with the dependencies specified in the runtime instructions.
+Follow the [input preparation instructions](../inputs/README.md) and [runtime build instructions](../runtime/README.md). Set `BENCH` to the absolute path of the `benchmarks/a800` directory and `WORK` to your working directory. The commands below assume the prepared resolution suite is in `$WORK/resolution-suite`. Use the Python 3.12 training environment from the runtime build.
 
 The training scripts apply timing hooks to temporary copies of the pinned team bridges. Clone the group repository into each location below and check out the specified commit. The resolution images and original eight photographs belong under the BigMac checkout, as described in the input instructions.
 
@@ -30,13 +30,22 @@ Run these commands in Bash after activating the training environment. Each axis 
 
 ```bash
 source "$WORK/runtime/runtime_env.sh"
+export PARTB_PYTHON="${PARTB_PYTHON:-$(command -v python)}"
+"$PARTB_PYTHON" - <<'PYTHON'
+import torch
+
+names = [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]
+print(names)
+if len(names) != 8 or any("A800" not in name for name in names):
+    raise SystemExit("Select one node with eight visible A800 GPUs for the formal benchmark.")
+PYTHON
 common=(--sources "$WORK/sources" --images-root "$WORK/sources/bigmac"
         --model "$WORK/runtime/model" --bigmac "$WORK/runtime/BigMac")
 
-python "$BENCH/training/resolution/run.py" "${common[@]}" \
+"$PARTB_PYTHON" "$BENCH/training/resolution/run.py" "${common[@]}" \
     --suite "$WORK/resolution-suite" --output "$WORK/results/1234/resolution"
 
-python "$BENCH/training/count/run.py" "${common[@]}" \
+"$PARTB_PYTHON" "$BENCH/training/count/run.py" "${common[@]}" \
     --suite "$BENCH/inputs/count/suite" --output "$WORK/results/1234/count"
 ```
 
@@ -50,7 +59,7 @@ Run one command per seed on 8 A800 GPUs. Within each seed, the resolution and im
 (
 set -e
 for seed in 1235 1236; do
-    python "$BENCH/training/repeat.py" "${common[@]}" \
+    "$PARTB_PYTHON" "$BENCH/training/repeat.py" "${common[@]}" \
         --seed "$seed" \
         --base-b "$BENCH/training/resolution" --base-c "$BENCH/training/count" \
         --b-suite "$WORK/resolution-suite" --c-suite "$BENCH/inputs/count/suite" \

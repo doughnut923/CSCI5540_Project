@@ -11,7 +11,7 @@ with Transformers 4.49.0. Full-model and training-system integration remain futu
 
 ## Reproduce
 
-From the repository's `part_c_image_count` folder, use Python 3.12 in a personal environment:
+From the repository's `pilots/image-count` folder, use Python 3.12 in a personal environment:
 
 ```sh
 python3.12 -m venv .venv
