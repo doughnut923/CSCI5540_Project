@@ -2,7 +2,7 @@
 
 We evaluated three training pipelines on 8 A800 GPUs. Part B varies image resolution while keeping two images per sample. Part C varies the number of images while keeping exactly 576 visual tokens per sample. Each implementation processed the same samples in the same order within a workload. Across three model seeds (1234, 1235 and 1236), the benchmark covers 54 runs and 4,977 timed optimizer updates.
 
-[Step-by-step reproduction guide](../../README.md) · [Measured updates](results/timed_steps.csv.gz) · [Summary tables](results/)
+[Step-by-step reproduction guide](../../README.md) · [Measured updates](results/timed_steps.csv.gz) · [Summary tables](results/) · [Analysis for Tables 1–4](analysis/README.md) · [Figures 1–5](figures/README.md)
 
 ## Results
 

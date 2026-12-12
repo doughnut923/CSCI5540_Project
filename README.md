@@ -4,9 +4,9 @@ Research code and measurements for the CSCI5540 Group 8 final report. We compare
 
 [Benchmark results and interpretation](benchmarks/a800/README.md) · [Per-seed measurements](benchmarks/a800/results/per_seed.csv) · [Three-seed summary](benchmarks/a800/results/three_seed_summary.csv)
 
-## Rebuild the report tables on CPU
+## Reproduce the paper on CPU
 
-Run these commands in a macOS or Linux terminal with Git and Python 3.8 or later. The script uses the Python standard library and the published per-step measurements.
+To rebuild the summary used in Table 1, run these commands in a macOS or Linux terminal with Git and Python 3.8 or later. The script uses the Python standard library and the published per-step measurements.
 
 ```sh
 git clone https://github.com/doughnut923/CSCI5540_Project.git
@@ -19,6 +19,16 @@ cmp reproduced_tables/three_seed_summary.csv benchmarks/a800/results/three_seed_
 ```
 
 The two `cmp` commands exit successfully without output when both generated files match the release. `per_seed.csv` has 54 run summaries. `three_seed_summary.csv` has six method/workload rows with step time, throughput, peak allocated memory and paired High-to-Low changes. The [analysis notes](benchmarks/a800/analysis/README.md) explain the columns and the checks on all 4,977 timed updates.
+
+For **Tables 2–4**, run the three [analysis scripts](benchmarks/a800/analysis/README.md) from the repository root. They print the image-count bucket medians, the contribution of the first measured update, and the resolution bucket medians.
+
+```sh
+python3 benchmarks/a800/analysis/count_buckets.py
+python3 benchmarks/a800/analysis/timing_sensitivity.py
+python3 benchmarks/a800/analysis/resolution_buckets.py
+```
+
+For **Figures 1–5**, follow the [figure reproduction guide](benchmarks/a800/figures/README.md) to install the plotting dependencies and generate all five PDF figures from the measured data and the pipeline layout.
 
 ## Rerun the three training methods
 
@@ -42,5 +52,6 @@ The [resolution](benchmarks/a800/training/resolution/run.py) and [image-count](b
 | [benchmarks/a800/runtime](benchmarks/a800/runtime/) | Runtime build script and model compatibility patches |
 | [benchmarks/a800/training](benchmarks/a800/training/) | Training launchers, seed repeats and allocation checks |
 | [benchmarks/a800/results](benchmarks/a800/results/) | Recorded per-step timings and published summary tables |
-| [benchmarks/a800/analysis](benchmarks/a800/analysis/) | Standard-library Python script that rebuilds both tables |
+| [benchmarks/a800/analysis](benchmarks/a800/analysis/) | CPU scripts for Tables 1–4 and the timing checks in the discussion |
+| [benchmarks/a800/figures](benchmarks/a800/figures/) | Reproducible plotting code for Figures 1–5 |
 | [pilots/image-resolution](pilots/image-resolution/) and [pilots/image-count](pilots/image-count/) | Earlier data preparation and processor checks from the midterm |

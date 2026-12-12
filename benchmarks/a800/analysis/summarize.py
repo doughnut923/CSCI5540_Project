@@ -7,9 +7,10 @@ import hashlib
 import json
 import math
 from collections import Counter, defaultdict
+from fractions import Fraction
 from itertools import product
 from pathlib import Path
-from statistics import mean, median, stdev
+from statistics import mean, median
 
 
 AXES = ("resolution", "count")
@@ -73,7 +74,11 @@ def per_seed(key, rows):
 
     # Reweight bucket means by distinct source samples, removing excess bucket visits.
     unique_by_tokens = Counter(tokens_by_sample.values())
-    weighted = sum(mean(times_by_tokens[t]) * n for t, n in unique_by_tokens.items()) / len(tokens_by_sample)
+    # Preserve the addition order used for the published CSV across Python versions.
+    weighted_total = 0.0
+    for tokens, sample_count in unique_by_tokens.items():
+        weighted_total += mean(times_by_tokens[tokens]) * sample_count
+    weighted = weighted_total / len(tokens_by_sample)
     avg = mean(durations)
     order_hash = hashlib.sha256(json.dumps(order).encode("ascii")).hexdigest()
     return dict(axis=axis, method=method, level=level, seed=seed, steps=budget,
@@ -83,6 +88,17 @@ def per_seed(key, rows):
                 sample_weighted_step_ms=weighted, mean_after_first_4_ms=mean(durations[4:]),
                 mean_after_first_12_ms=mean(durations[12:]), first_timed_ms=durations[0],
                 longest_timed_ms=max(durations), visit_order_sha256=order_hash)
+
+
+def sample_sd(values):
+    # Keep the two-pass sample variance used for the published CSVs. Python's
+    # statistics.stdev changed its rounding algorithm after those tables were made.
+    center = mean(values)
+    offsets = [value - center for value in values]
+    sum_squares = sum(Fraction(offset ** 2) for offset in offsets)
+    residual = sum(Fraction(offset) for offset in offsets)
+    corrected = sum_squares - residual ** 2 / len(values)
+    return math.sqrt(corrected / (len(values) - 1))
 
 
 def summarize(cells):
@@ -99,7 +115,7 @@ def summarize(cells):
             for metric in LEVEL_METRICS:
                 values = [cells[axis, method, level, s][metric] for s in SEEDS]
                 row[f"{level}_{metric}"] = mean(values)
-                row[f"{level}_{metric}_sd"] = stdev(values)
+                row[f"{level}_{metric}_sd"] = sample_sd(values)
         for metric in CHANGE_METRICS:
             changes = []
             for seed in SEEDS:
@@ -109,7 +125,7 @@ def summarize(cells):
                 row[f"{metric}_high_vs_low_pct_{seed}"] = change
                 changes.append(change)
             row[f"{metric}_high_vs_low_pct_mean"] = mean(changes)
-            row[f"{metric}_high_vs_low_pct_sd"] = stdev(changes)
+            row[f"{metric}_high_vs_low_pct_sd"] = sample_sd(changes)
         summary.append(row)
     return summary
 

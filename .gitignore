@@ -1,3 +1,5 @@
 __pycache__/
 *.py[cod]
 /reproduced_tables/
+/benchmarks/a800/figures/generated/
+/.venv-figures/
